@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EFRAIM | Ministério Maculusso</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root { --primary: #f5a623; --dark: #0b2a4a; --overlay: rgba(11, 42, 74, 0.88); }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body, html { height: 100%; width: 100%; overflow: hidden; }
+        
+        body {
+            background: url('paginas/foto/Fundo1.jpg');
+            background-size: cover; background-position: center; display: flex; flex-direction: column;
+        }
+
+        /* --- ANIMAÇÃO DE CONSTRUÇÃO SUAVE --- */
+        @keyframes construir {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animar {
+            animation: construir 1.2s ease-out forwards;
+        }
+
+        .overlay-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, var(--overlay) 0%, rgba(11, 42, 74, 0.8) 100%);
+            z-index: 1;
+        }
+
+        header {
+            position: relative; width: 100%; padding: 20px 8%; display: flex; 
+            justify-content: space-between; align-items: center; z-index: 10;
+            background: rgba(11, 42, 74, 0.3); backdrop-filter: blur(10px);
+            opacity: 0; animation: construir 1s ease-out 0.3s forwards; /* Atraso leve */
+        }
+
+        .brand-name { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #fff; font-weight: 900; }
+        .brand-name span { color: var(--primary); }
+
+        .nav-menu { display: flex; list-style: none; gap: 25px; align-items: center; }
+        .nav-menu li a { color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .menu-toggle { display: none; color: #fff; font-size: 1.8rem; cursor: pointer; margin-left: auto; }
+
+        main.hero { 
+            position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; 
+            align-items: center; justify-content: center; text-align: center; padding: 20px; margin-top: -60px; 
+            opacity: 0; animation: construir 1.2s ease-out 0.6s forwards; /* Aparece depois do header */
+        }
+
+        .logo-enfrai { width: 100%; max-width: 250px; margin-bottom: 15px; filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.2)); }
+        h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 8vw, 4.5rem); color: #fff; margin-bottom: 5px; }
+        .motto { font-size: clamp(0.7rem, 2vw, 0.9rem); color: var(--primary); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 35px; font-weight: 600; }
+
+        .btn-portal {
+            padding: 16px 45px; background: var(--primary); color: #fff; border: none; 
+            border-radius: 50px; font-weight: 700; text-transform: uppercase; cursor: pointer; 
+            transition: 0.3s; box-shadow: 0 10px 25px rgba(245, 166, 35, 0.4);
+        }
+
+        .modal { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); z-index: 1000; 
+            align-items: center; justify-content: center; 
+        }
+
+        .login-card { 
+            background: rgba(255, 255, 255, 0.98); 
+            padding: 40px; 
+            border-radius: 30px; 
+            width: 90%; 
+            max-width: 400px; 
+            position: relative; 
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .login-header-img {
+            width: 120px;
+            height: auto;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        .login-card h2 { 
+            color: var(--dark); font-family: 'Playfair Display', serif; 
+            font-size: 1.6rem; margin-bottom: 5px; 
+        }
+
+        .login-card p { color: #888; font-size: 0.8rem; margin-bottom: 25px; }
+
+        .input-group { position: relative; margin-bottom: 18px; text-align: left; }
+        .input-group i { 
+            position: absolute; left: 18px; top: 50%; transform: translateY(-50%); 
+            color: var(--primary); font-size: 1rem; 
+        }
+
+        .input-group select, .input-group input {
+            width: 100%; padding: 14px 15px 14px 45px; border-radius: 12px;
+            border: 2px solid #f0f0f0; background: #fafafa; outline: none;
+            font-size: 0.9rem; transition: 0.3s;
+        }
+
+        .input-group select:focus, .input-group input:focus { border-color: var(--primary); background: #fff; }
+
+        .btn-confirm {
+            width: 100%; padding: 16px; background: var(--dark); color: #fff;
+            border: none; border-radius: 12px; font-weight: 700; cursor: pointer;
+            text-transform: uppercase; letter-spacing: 1px; transition: 0.3s;
+        }
+
+        .btn-confirm:hover { background: var(--primary); transform: translateY(-2px); }
+
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; color: #ccc; cursor: pointer; }
+
+        @media (max-width: 850px) {
+            .menu-toggle { display: block; margin-left: auto;}
+            .nav-menu {
+                display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%;
+                background: rgba(11, 42, 74, 0.98); padding: 30px; gap: 20px; text-align: center;
+            }
+            .nav-menu.active { display: flex; }
+            main.hero { margin-top: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay-bg"></div>
+
+    <header>
+        <div class="brand-name">EFRA<span>IM</span></div>
+        <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+        <nav>
+            <ul class="nav-menu" id="nav-list">
+                <li><a href="idex.html">Início</a></li>
+                <li><a href="paginas/sobre nos.html">Sobre Nós</a></li>
+                 <li><a href="paginas/Agenda.html">AGENDA DE CULTOS</a></li>
+                <li><a href="paginas/Concacto.html">Contactos</a></li>
+              
+            </ul>
+        </nav>
+    </header>
+    
+
+    <main class="hero">
+        <img src="paginas/foto/cabeça.png" class="logo-enfrai" alt="EFRAIM">
+        <h1>EFRAIM</h1>
+        <p class="motto">Prosperidade com Cristo Prosperamos</p>
+        <button class="btn-portal" onclick="toggleModal(true)">Aceder ao Portal</button>
+    </main>
+    
+    <div class="modal" id="loginModal">
+        <div class="login-card">
+            <span class="close-modal" onclick="toggleModal(false)">&times;</span>
+            <img src="paginas/foto/foto de long.png" class="login-header-img" alt="Brasão Efraim">
+            <h2>Acesso Restrito</h2>
+            <p>Insira as suas credenciais de acesso</p>
+            <div class="input-group">
+                <i class="fas fa-user-shield"></i>
+                <select id="roleInput">
+                    <option value="admin">Administrador Geral</option>
+                    <option value="lider">Líder / Relatista</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="passInput" placeholder="Palavra-passe">
+            </div>
+            <button class="btn-confirm" onclick="validarAcesso()">Entrar no Sistema</button>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            sessionStorage.clear();
+            window.history.pushState(null, "", window.location.href);
+            window.onpopstate = function() { window.history.pushState(null, "", window.location.href); };
+        };
+
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+        mobileMenu.addEventListener('click', () => { navList.classList.toggle('active'); });
+
+        function toggleModal(show) { document.getElementById('loginModal').style.display = show ? 'flex' : 'none'; }
+
+        function validarAcesso() {
+            const role = document.getElementById('roleInput').value;
+            const pass = document.getElementById('passInput').value;
+            const LINK_ADMIN = "paginas/Dashboard.htm";
+            const LINK_LIDER = "dashboard.html";
+
+            if (role === "admin" && pass === "1234") {
+                window.location.replace(LINK_ADMIN);
+            } else if (role === "lider" && pass === "5678") {
+                window.location.replace(LINK_LIDER);
+            } else {
+                alert("Acesso negado!");
+            }
+        }
+    </script>
+</body>
+</html>
